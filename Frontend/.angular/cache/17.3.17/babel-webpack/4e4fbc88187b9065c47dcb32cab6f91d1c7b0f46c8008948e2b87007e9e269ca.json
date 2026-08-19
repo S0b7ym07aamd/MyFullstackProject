@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const Environment = {\n  production: false,\n  BASE_URL: 'http://localhost:5000/api'\n};","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to your ShopEase account and manage your orders securely.">
+  <title>Login – ShopEase Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="ShopEase Logo">
+        <span class="logo-text">Shop<span>Ease</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="about-us.html">About Us</a></li>`n          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="buttons">
+          <a href="login.html" class="login active">Login</a>
+          <a href="signup.html" class="signup"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- LOGIN PAGE -->
+  <div class="auth-page-wrapper">
+    <div class="auth-container">
+
+      <div class="auth-left">
+        <div class="auth-left-content">
+          <h2>Welcome Back 👋</h2>
+          <p>Login to your account and continue shopping premium products with express delivery across Egypt.</p>
+        </div>
+        <div style="margin-top: auto; padding-top: 40px;">
+          <div style="display: flex; gap: 32px;">
+            <div style="text-align: left;">
+              <div style="font-size: 28px; font-weight: 800; color: #ffffff;">100K+</div>
+              <div style="font-size: 13px; color: #94a3b8;">Happy Customers</div>
+            </div>
+            <div style="text-align: left;">
+              <div style="font-size: 28px; font-weight: 800; color: var(--primary);">4.9 ★</div>
+              <div style="font-size: 13px; color: #94a3b8;">Customer Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-box">
+          <h2>Sign In</h2>
+          <p>Enter your credentials to access your ShopEase account.</p>
+
+          <form id="login-form">
+            <div class="input-box">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="password" placeholder="Password" required>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 14px;">
+              <label style="display: flex; align-items: center; gap: 8px; color: var(--text-muted); cursor: pointer;">
+                <input type="checkbox" id="remember" style="accent-color: var(--primary);"> Remember Me
+              </label>
+              <a href="forgot-password.html" style="color: var(--primary); font-weight: 700;">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="auth-btn" id="login-btn">
+              <i class="fa-solid fa-right-to-bracket"></i> Login to Account
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Don't have an account? <a href="signup.html">Create Free Account</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo-text">Shop<span>Ease</span></div>
+        <p>Your trusted online shopping destination for premium products and fast delivery across Egypt.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="home.html">Home</a></p>
+        <p><a href="products.html">Products</a></p>
+        <p><a href="orders.html">Orders</a></p>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="cart.html">Shopping Cart</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>📞 01097707863</p>
+        <p>✉ sobhymoham333@gmail.com</p>
+        <p>📍 Sadat City, Egypt</p>
+      </div>
+    </div>
+    <hr>
+    <p class="copy">© 2026 ShopEase. All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

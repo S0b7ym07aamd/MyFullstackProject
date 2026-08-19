@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about ShopEase - Egypt's trusted e-commerce platform for premium products and express delivery.">
+  <title>About Us – ShopEase</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .about-page {
+      max-width: 1100px;
+      margin: 48px auto 80px;
+      padding: 0 24px;
+    }
+    .about-page h1 {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .about-page > p {
+      text-align: center;
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    .about-grid img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .about-values {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .value-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-normal);
+    }
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(249, 115, 22, 0.3);
+    }
+    .value-card i {
+      font-size: 36px;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .value-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .value-card p, .value-card li {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .value-card ul {
+      padding-left: 18px;
+      list-style: disc;
+    }
+    .value-card ul li {
+      margin-bottom: 6px;
+    }
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="ShopEase Logo">
+        <span class="logo-text">Shop<span>Ease</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="about-us.html" class="active">About Us</a></li>
+        </ul>
+        <div class="buttons">
+          <a href="cart.html" class="cart-icon" aria-label="Shopping Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge">3</span>
+          </a>
+          <a href="login.html" class="login">Login</a>
+          <a href="signup.html" class="signup"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ABOUT US -->
+  <section class="about-page">
+    <h1>About ShopEase</h1>
+    <p>ShopEase is Egypt's premier online shopping platform, connecting customers with thousands of premium products. We believe shopping should be simple, fast, and enjoyable for everyone.</p>
+
+    <div class="about-grid">
+      <img src="hero.jpg" alt="ShopEase Team">
+      <div>
+        <div class="value-card" style="margin-bottom: 20px;">
+          <i class="fa-solid fa-bullseye"></i>
+          <h3>Our Mission</h3>
+          <p>To provide an easy and reliable e-commerce platform where customers can find premium products at competitive prices with fast and secure delivery across all of Egypt.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-eye"></i>
+          <h3>Our Vision</h3>
+          <p>To become Egypt's most trusted and innovative online marketplace, where every customer enjoys a seamless and satisfying shopping experience.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-values">
+      <div class="value-card">
+        <i class="fa-solid fa-star"></i>
+        <h3>Our Core Values</h3>
+        <ul>
+          <li>Customer satisfaction is our top priority</li>
+          <li>Fast & reliable express delivery nationwide</li>
+          <li>100% authentic and verified products</li>
+          <li>Easy returns & hassle-free refunds</li>
+          <li>Secure payment processing</li>
+        </ul>
+      </div>
+
+      <div class="value-card">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Trust & Security</h3>
+        <p>Every transaction on ShopEase is protected with bank-level SSL encryption. We partner with trusted payment providers to ensure your financial data stays safe at all times.</p>
+      </div>
+
+      <div class="value-card">
+        <i class="fa-solid fa-headset"></i>
+        <h3>24/7 Customer Support</h3>
+        <p>Our dedicated support team is always available to assist you via phone, email, or live chat. We're committed to resolving every inquiry promptly and professionally.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo-text">Shop<span>Ease</span></div>
+        <p>Your trusted online shopping destination for premium products and fast delivery across Egypt.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="home.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="orders.html">My Orders</a>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <a href="#">Track Order</a>
+        <a href="#">Returns Policy</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>📞 01097707863</p>
+        <p>✉ sobhymoham333@gmail.com</p>
+        <p>📍 Sadat City, Egypt</p>
+      </div>
+    </div>
+    <hr>
+    <p class="copy">© 2026 ShopEase. All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

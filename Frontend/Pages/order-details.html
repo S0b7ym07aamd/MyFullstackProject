@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Order details and tracking for Order #ORD-2026-0051 on ShopEase.">
+  <title>Order Details – ShopEase</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="ShopEase Logo">
+        <span class="logo-text">Shop<span>Ease</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="orders.html" class="active">My Orders</a></li>
+          <li><a href="about-us.html">About Us</a></li>`n          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="buttons">
+          <a href="cart.html" class="cart-icon" aria-label="Shopping Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge">3</span>
+          </a>
+          <a href="login.html" class="login">Login</a>
+          <a href="signup.html" class="signup"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ORDER DETAILS -->
+  <div class="order-details-page">
+    <h1><i class="fa-solid fa-receipt"></i> Order #ORD-2026-0051</h1>
+
+    <!-- Order Information -->
+    <div class="order-info-box">
+      <h2><i class="fa-solid fa-circle-info"></i> Order Information</h2>
+      <div class="order-meta">
+        <div class="meta-item">
+          <label>Order Number</label>
+          <span>#ORD-2026-0051</span>
+        </div>
+        <div class="meta-item">
+          <label>Order Date</label>
+          <span>28 July 2026</span>
+        </div>
+        <div class="meta-item">
+          <label>Order Status</label>
+          <span class="status-badge status-delivered">Delivered</span>
+        </div>
+        <div class="meta-item">
+          <label>Payment Method</label>
+          <span>Credit Card ****4832</span>
+        </div>
+        <div class="meta-item">
+          <label>Delivery Address</label>
+          <span>Nasr City, Cairo, Egypt</span>
+        </div>
+        <div class="meta-item">
+          <label>Delivered On</label>
+          <span>30 July 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Items -->
+    <div class="order-info-box">
+      <h2><i class="fa-solid fa-box-open"></i> Order Items</h2>
+      <div class="cart-items" style="gap: 16px;">
+
+        <div class="cart-row">
+          <img src="laptop.jpg" alt="Pro Laptop X15">
+          <div class="cart-item-info">
+            <h3>Pro Laptop X15</h3>
+            <span class="cat">Electronics</span>
+          </div>
+          <div class="cart-item-price" style="margin-left: auto;">
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px;">Qty: 1</div>
+            EGP 24,999
+          </div>
+        </div>
+
+        <div class="cart-row">
+          <img src="headphones.jpg" alt="ProSound Headphones">
+          <div class="cart-item-info">
+            <h3>ProSound Headphones</h3>
+            <span class="cat">Audio</span>
+          </div>
+          <div class="cart-item-price" style="margin-left: auto;">
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px;">Qty: 1</div>
+            EGP 3,200
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Payment Summary -->
+    <div class="order-info-box">
+      <h2><i class="fa-solid fa-wallet"></i> Payment Summary</h2>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>EGP 28,199</span>
+      </div>
+      <div class="summary-row">
+        <span>Express Delivery</span>
+        <span style="color: var(--success); font-weight: 800;">FREE</span>
+      </div>
+      <div class="summary-row">
+        <span>Tax (14% VAT)</span>
+        <span>EGP 3,948</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total Paid</span>
+        <span>EGP 32,147</span>
+      </div>
+    </div>
+
+    <a href="orders.html" class="back-btn" style="margin-top: 8px;">
+      <i class="fa-solid fa-arrow-left"></i> Back to My Orders
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo-text">Shop<span>Ease</span></div>
+        <p>Your trusted online shopping destination for premium products and fast delivery across Egypt.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="home.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="orders.html">My Orders</a>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <a href="#">Track Order</a>
+        <a href="#">Returns Policy</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>📞 01097707863</p>
+        <p>✉ sobhymoham333@gmail.com</p>
+        <p>📍 Sadat City, Egypt</p>
+      </div>
+    </div>
+    <hr>
+    <p class="copy">© 2026 ShopEase. All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopEase Admin Dashboard - Manage orders, track revenue, and monitor store performance.">
+  <title>Dashboard – ShopEase Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    /* ========== DASHBOARD LAYOUT ========== */
+    .dashboard-wrapper {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: calc(100vh - 84px);
+    }
+
+    /* ========== SIDEBAR ========== */
+    .sidebar {
+      background: var(--dark);
+      padding: 32px 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--dark-surface);
+      position: sticky;
+      top: 84px;
+      height: calc(100vh - 84px);
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      padding: 0 24px 28px;
+      border-bottom: 1px solid var(--dark-surface);
+      margin-bottom: 20px;
+    }
+
+    .sidebar-header h3 {
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .sidebar-header p {
+      color: var(--text-light);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 0 12px;
+      flex: 1;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 4px;
+    }
+
+    .sidebar-menu a, .sidebar-menu button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      color: var(--text-light);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      transition: var(--transition-fast);
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sidebar-menu a:hover, .sidebar-menu button:hover {
+      background: var(--dark-surface);
+      color: white;
+    }
+
+    .sidebar-menu a.active, .sidebar-menu button.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: white;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    }
+
+    .sidebar-menu a i, .sidebar-menu button i {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .sidebar-menu .menu-label {
+      padding: 16px 16px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .sidebar-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--dark-surface);
+      margin-top: auto;
+    }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sidebar-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .sidebar-user-info {
+      flex: 1;
+    }
+
+    .sidebar-user-info h4 {
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .sidebar-user-info span {
+      color: var(--text-light);
+      font-size: 12px;
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    .dashboard-main {
+      padding: 32px;
+      background: var(--bg-body);
+      overflow-y: auto;
+    }
+
+    .dashboard-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .dashboard-topbar h1 {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .dashboard-topbar p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .topbar-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-fast);
+      border: none;
+      text-decoration: none;
+    }
+
+    .topbar-btn-outline {
+      background: white;
+      border: 1.5px solid var(--border);
+      color: var(--dark);
+    }
+
+    .topbar-btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .topbar-btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: white;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .topbar-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* ========== STATS CARDS ========== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .stat-card:nth-child(1)::before { background: linear-gradient(90deg, var(--primary), #f59e0b); }
+    .stat-card:nth-child(2)::before { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+    .stat-card:nth-child(3)::before { background: linear-gradient(90deg, #10b981, #34d399); }
+    .stat-card:nth-child(4)::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+
+    .stat-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .stat-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .stat-card:nth-child(1) .stat-card-icon { background: var(--primary-light); color: var(--primary); }
+    .stat-card:nth-child(2) .stat-card-icon { background: #dbeafe; color: #3b82f6; }
+    .stat-card:nth-child(3) .stat-card-icon { background: #d1fae5; color: #10b981; }
+    .stat-card:nth-child(4) .stat-card-icon { background: #ede9fe; color: #8b5cf6; }
+
+    .stat-trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-trend.up {
+      background: #d1fae5;
+      color: #059669;
+    }
+
+    .stat-card-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -1px;
+      margin-bottom: 4px;
+    }
+
+    .stat-card-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ========== DASHBOARD GRID SECTIONS ========== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .dash-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .dash-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dash-card-header h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .dash-card-header a, .dash-card-header button {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .dash-card-header a:hover, .dash-card-header button:hover {
+      opacity: 0.7;
+    }
+
+    .dash-card-body {
+      padding: 24px;
+    }
+
+    /* ========== CHART AREA ========== */
+    .chart-container {
+      width: 100%;
+      height: 280px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 20px 0;
+    }
+
+    .chart-bar-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-bar-wrapper {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .chart-bar {
+      width: 20px;
+      border-radius: 6px 6px 0 0;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .chart-bar:hover {
+      opacity: 0.85;
+      transform: scaleY(1.03);
+      transform-origin: bottom;
+    }
+
+    .chart-bar.revenue {
+      background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+    }
+
+    .chart-bar.orders {
+      background: linear-gradient(180deg, #6366f1, #4f46e5);
+    }
+
+    .chart-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 24px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .legend-dot.revenue { background: var(--primary); }
+    .legend-dot.orders { background: #6366f1; }
+
+    /* ========== ORDER STATUS BREAKDOWN ========== */
+    .status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-row-info {
+      flex: 1;
+    }
+
+    .status-row-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .status-count {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .status-bar-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-body);
+      border-radius: 3px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .status-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 1s ease;
+    }
+
+    /* ========== RECENT ORDERS TABLE ========== */
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .orders-table thead th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      background: var(--bg-body);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .orders-table tbody td {
+      padding: 16px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .orders-table tbody tr {
+      transition: var(--transition-fast);
+    }
+
+    .orders-table tbody tr:hover {
+      background: #fafbfc;
+    }
+
+    .orders-table .order-id {
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .orders-table .customer-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .customer-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .orders-table .amount {
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    /* ========== TOP PRODUCTS ========== */
+    .top-product-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-product-item:last-child {
+      border-bottom: none;
+    }
+
+    .top-product-img {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+    }
+
+    .top-product-info {
+      flex: 1;
+    }
+
+    .top-product-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+
+    .top-product-info span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .top-product-sales {
+      text-align: right;
+    }
+
+    .top-product-sales h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .top-product-sales span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ========== QUICK ACTIONS ========== */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .quick-action {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      transition: var(--transition-fast);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .quick-action:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .quick-action i {
+      font-size: 28px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .quick-action h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .quick-action p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ========== MODAL STYLES ========== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: white;
+      width: 90%;
+      max-width: 520px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 32px;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .modal-header h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* ========== TAB PANELS ========== */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1200px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .quick-actions-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-wrapper { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .dashboard-main { padding: 20px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .dashboard-topbar { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .quick-actions-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="ShopEase Logo">
+        <span class="logo-text">Shop<span>Ease</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        </ul>
+        <div class="buttons">
+          <a href="cart.html" class="cart-icon" aria-label="Shopping Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge">3</span>
+          </a>
+          <a href="login.html" class="login">Login</a>
+          <a href="signup.html" class="signup"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- DASHBOARD LAYOUT -->
+  <div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h3>📊 Dashboard</h3>
+        <p>ShopEase Admin Panel</p>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-label">Main</li>
+        <li><button class="tab-btn active" data-tab="overview"><i class="fa-solid fa-chart-pie"></i> Overview</button></li>
+        <li><a href="orders.html"><i class="fa-solid fa-list-check"></i> All Orders</a></li>
+        <li><a href="products.html"><i class="fa-solid fa-box"></i> Products</a></li>
+
+        <li class="menu-label">Commerce</li>
+        <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Shopping Cart</a></li>
+        <li><button class="tab-btn" data-tab="customers"><i class="fa-solid fa-users"></i> Customers</button></li>
+        <li><button class="tab-btn" data-tab="analytics"><i class="fa-solid fa-chart-line"></i> Analytics</button></li>
+
+        <li class="menu-label">Pages</li>
+        <li><a href="home.html"><i class="fa-solid fa-house"></i> Storefront</a></li>
+        <li><a href="about-us.html"><i class="fa-solid fa-info-circle"></i> About Us</a></li>
+        <li><button class="tab-btn" data-tab="settings"><i class="fa-solid fa-gear"></i> Settings</button></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">MS</div>
+          <div class="sidebar-user-info">
+            <h4>Sobhy Mohamed</h4>
+            <span>Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+      <!-- TOP BAR -->
+      <div class="dashboard-topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+          <p id="pageSubtitle">Welcome back, Mohamed! Here's your store performance summary.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="topbar-btn topbar-btn-outline" id="exportBtn">
+            <i class="fa-solid fa-download"></i> Export
+          </button>
+          <button class="topbar-btn topbar-btn-primary" id="addProductModalBtn">
+            <i class="fa-solid fa-plus"></i> Add Product
+          </button>
+        </div>
+      </div>
+
+      <!-- OVERVIEW TAB -->
+      <div class="tab-panel active" id="overview-tab">
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="fa-solid fa-coins"></i></div>
+              <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 12.5%</span>
+            </div>
+            <div class="stat-card-value">EGP 847,320</div>
+            <div class="stat-card-label">Total Revenue</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+              <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 8.2%</span>
+            </div>
+            <div class="stat-card-value">1,248</div>
+            <div class="stat-card-label">Total Orders</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="fa-solid fa-box-open"></i></div>
+              <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 3.1%</span>
+            </div>
+            <div class="stat-card-value">64</div>
+            <div class="stat-card-label">Active Products</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <div class="stat-card-icon"><i class="fa-solid fa-users"></i></div>
+              <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 18.7%</span>
+            </div>
+            <div class="stat-card-value">3,842</div>
+            <div class="stat-card-label">Total Customers</div>
+          </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="quick-actions-grid">
+          <div class="quick-action" onclick="openAddProductModal()">
+            <i class="fa-solid fa-plus-circle"></i>
+            <h4>New Product</h4>
+            <p>Add a new item to catalog</p>
+          </div>
+          <a href="orders.html" class="quick-action">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h4>Manage Orders</h4>
+            <p>Process pending orders</p>
+          </a>
+          <div class="quick-action" onclick="triggerToast('Promotion coupon created successfully!')">
+            <i class="fa-solid fa-tags"></i>
+            <h4>Promotions</h4>
+            <p>Create a new discount</p>
+          </div>
+          <div class="quick-action" onclick="triggerToast('Downloading PDF Report...')">
+            <i class="fa-solid fa-file-invoice"></i>
+            <h4>Reports</h4>
+            <p>View detailed analytics</p>
+          </div>
+        </div>
+
+        <!-- CHART + ORDER STATUS -->
+        <div class="dashboard-grid">
+
+          <!-- Revenue Chart -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-chart-column" style="color: var(--primary); margin-right: 8px;"></i> Revenue & Orders</h3>
+              <a href="#">Last 7 Months</a>
+            </div>
+            <div class="dash-card-body">
+              <div class="chart-container" id="revenueChart"></div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><span class="legend-dot revenue"></span> Revenue (K EGP)</div>
+              <div class="legend-item"><span class="legend-dot orders"></span> Orders</div>
+            </div>
+          </div>
+
+          <!-- Order Status Breakdown -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-chart-pie" style="color: var(--primary); margin-right: 8px;"></i> Order Breakdown</h3>
+              <a href="orders.html">View All</a>
+            </div>
+            <div class="dash-card-body">
+
+              <!-- Circular Donut Chart -->
+              <div class="donut-chart-container" style="text-align: center; margin-bottom: 24px; position: relative; height: 180px; display: flex; align-items: center; justify-content: center;">
+                <svg viewBox="0 0 42 42" class="donut" style="width: 170px; height: 170px; transform: rotate(-90deg);">
+                  <!-- Track -->
+                  <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#f1f5f9" stroke-width="4.5"></circle>
+                  <!-- Delivered 65% -->
+                  <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#10b981" stroke-width="4.5" stroke-dasharray="65 35" stroke-dashoffset="0"></circle>
+                  <!-- Shipped 18% -->
+                  <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#3b82f6" stroke-width="4.5" stroke-dasharray="18 82" stroke-dashoffset="-65"></circle>
+                  <!-- Processing 10% -->
+                  <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#f59e0b" stroke-width="4.5" stroke-dasharray="10 90" stroke-dashoffset="-83"></circle>
+                  <!-- Pending 5% -->
+                  <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#8b5cf6" stroke-width="4.5" stroke-dasharray="5 95" stroke-dashoffset="-93"></circle>
+                  <!-- Cancelled 2% -->
+                  <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#ef4444" stroke-width="4.5" stroke-dasharray="2 98" stroke-dashoffset="-98"></circle>
+                </svg>
+                
+                <!-- Donut Center Text -->
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                  <div style="font-size: 24px; font-weight: 800; color: var(--dark); line-height: 1;">1,248</div>
+                  <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-top: 4px;">Orders</div>
+                </div>
+              </div>
+
+              <div class="status-list">
+
+                <div class="status-row">
+                  <span class="status-dot" style="background: #10b981;"></span>
+                  <div class="status-row-info">
+                    <h4>Delivered</h4>
+                    <div class="status-bar-track">
+                      <div class="status-bar-fill" style="width: 65%; background: #10b981;"></div>
+                    </div>
+                  </div>
+                  <span class="status-count">812</span>
+                </div>
+
+                <div class="status-row">
+                  <span class="status-dot" style="background: #3b82f6;"></span>
+                  <div class="status-row-info">
+                    <h4>Shipped</h4>
+                    <div class="status-bar-track">
+                      <div class="status-bar-fill" style="width: 18%; background: #3b82f6;"></div>
+                    </div>
+                  </div>
+                  <span class="status-count">225</span>
+                </div>
+
+                <div class="status-row">
+                  <span class="status-dot" style="background: #f59e0b;"></span>
+                  <div class="status-row-info">
+                    <h4>Processing</h4>
+                    <div class="status-bar-track">
+                      <div class="status-bar-fill" style="width: 10%; background: #f59e0b;"></div>
+                    </div>
+                  </div>
+                  <span class="status-count">124</span>
+                </div>
+
+                <div class="status-row">
+                  <span class="status-dot" style="background: #8b5cf6;"></span>
+                  <div class="status-row-info">
+                    <h4>Pending</h4>
+                    <div class="status-bar-track">
+                      <div class="status-bar-fill" style="width: 5%; background: #8b5cf6;"></div>
+                    </div>
+                  </div>
+                  <span class="status-count">58</span>
+                </div>
+
+                <div class="status-row">
+                  <span class="status-dot" style="background: #ef4444;"></span>
+                  <div class="status-row-info">
+                    <h4>Cancelled</h4>
+                    <div class="status-bar-track">
+                      <div class="status-bar-fill" style="width: 2%; background: #ef4444;"></div>
+                    </div>
+                  </div>
+                  <span class="status-count">29</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT ORDERS TABLE + TOP PRODUCTS -->
+        <div class="dashboard-grid">
+
+          <!-- Recent Orders -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary); margin-right: 8px;"></i> Recent Orders</h3>
+              <a href="orders.html">View All Orders</a>
+            </div>
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="order-id">#ORD-0051</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background: linear-gradient(135deg, #f97316, #f59e0b);">AH</div>
+                      Ahmed Hassan
+                    </div>
+                  </td>
+                  <td>Pro Laptop X15</td>
+                  <td class="amount">EGP 24,999</td>
+                  <td><span class="status-badge status-delivered">Delivered</span></td>
+                </tr>
+                <tr>
+                  <td class="order-id">#ORD-0050</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background: linear-gradient(135deg, #3b82f6, #6366f1);">SM</div>
+                      Sara Mohamed
+                    </div>
+                  </td>
+                  <td>SmartPhone Ultra</td>
+                  <td class="amount">EGP 12,500</td>
+                  <td><span class="status-badge status-shipped">Shipped</span></td>
+                </tr>
+                <tr>
+                  <td class="order-id">#ORD-0049</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background: linear-gradient(135deg, #10b981, #34d399);">OK</div>
+                      Omar Khaled
+                    </div>
+                  </td>
+                  <td>FitWatch Pro</td>
+                  <td class="amount">EGP 4,800</td>
+                  <td><span class="status-badge status-processing">Processing</span></td>
+                </tr>
+                <tr>
+                  <td class="order-id">#ORD-0048</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">NE</div>
+                      Nour El-Din
+                    </div>
+                  </td>
+                  <td>ProSound Headphones</td>
+                  <td class="amount">EGP 3,200</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                  <td class="order-id">#ORD-0047</td>
+                  <td>
+                    <div class="customer-cell">
+                      <div class="customer-avatar" style="background: linear-gradient(135deg, #ef4444, #f97316);">FA</div>
+                      Fatima Ali
+                    </div>
+                  </td>
+                  <td>TurboAir Buds</td>
+                  <td class="amount">EGP 1,900</td>
+                  <td><span class="status-badge status-delivered">Delivered</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Top Selling Products -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-fire" style="color: #ef4444; margin-right: 8px;"></i> Top Sellers</h3>
+              <a href="products.html">View All</a>
+            </div>
+            <div class="dash-card-body">
+
+              <div class="top-product-item">
+                <img src="laptop.jpg" alt="Pro Laptop X15" class="top-product-img">
+                <div class="top-product-info">
+                  <h4>Pro Laptop X15</h4>
+                  <span>Electronics</span>
+                </div>
+                <div class="top-product-sales">
+                  <h4>342 sold</h4>
+                  <span>EGP 8.5M</span>
+                </div>
+              </div>
+
+              <div class="top-product-item">
+                <img src="phone.jpg" alt="SmartPhone Ultra" class="top-product-img">
+                <div class="top-product-info">
+                  <h4>SmartPhone Ultra</h4>
+                  <span>Mobile</span>
+                </div>
+                <div class="top-product-sales">
+                  <h4>287 sold</h4>
+                  <span>EGP 3.6M</span>
+                </div>
+              </div>
+
+              <div class="top-product-item">
+                <img src="headphones.jpg" alt="ProSound Headphones" class="top-product-img">
+                <div class="top-product-info">
+                  <h4>ProSound Headphones</h4>
+                  <span>Audio</span>
+                </div>
+                <div class="top-product-sales">
+                  <h4>198 sold</h4>
+                  <span>EGP 634K</span>
+                </div>
+              </div>
+
+              <div class="top-product-item">
+                <img src="watch.jpg" alt="FitWatch Pro" class="top-product-img">
+                <div class="top-product-info">
+                  <h4>FitWatch Pro</h4>
+                  <span>Wearables</span>
+                </div>
+                <div class="top-product-sales">
+                  <h4>156 sold</h4>
+                  <span>EGP 749K</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CUSTOMERS TAB -->
+      <div class="tab-panel" id="customers-tab">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fa-solid fa-users" style="color: var(--primary); margin-right: 8px;"></i> Customer Management</h3>
+            <span style="font-size: 13px; color: var(--text-muted);">3,842 Total Registered</span>
+          </div>
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>City</th>
+                <th>Orders</th>
+                <th>Total Spent</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="customer-cell">
+                    <div class="customer-avatar" style="background: linear-gradient(135deg, #f97316, #f59e0b);">AH</div>
+                    Ahmed Hassan
+                  </div>
+                </td>
+                <td>ahmed.hassan@gmail.com</td>
+                <td>Cairo</td>
+                <td>12 Orders</td>
+                <td class="amount">EGP 68,400</td>
+                <td><span class="status-badge status-delivered">VIP Active</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="customer-cell">
+                    <div class="customer-avatar" style="background: linear-gradient(135deg, #3b82f6, #6366f1);">SM</div>
+                    Sara Mohamed
+                  </div>
+                </td>
+                <td>sara.m@yahoo.com</td>
+                <td>Alexandria</td>
+                <td>5 Orders</td>
+                <td class="amount">EGP 24,100</td>
+                <td><span class="status-badge status-delivered">Active</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="customer-cell">
+                    <div class="customer-avatar" style="background: linear-gradient(135deg, #10b981, #34d399);">OK</div>
+                    Omar Khaled
+                  </div>
+                </td>
+                <td>omar.khaled@outlook.com</td>
+                <td>Sadat City</td>
+                <td>8 Orders</td>
+                <td class="amount">EGP 39,500</td>
+                <td><span class="status-badge status-delivered">Active</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="customer-cell">
+                    <div class="customer-avatar" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">NE</div>
+                    Nour El-Din
+                  </div>
+                </td>
+                <td>nour.eldin@gmail.com</td>
+                <td>Giza</td>
+                <td>3 Orders</td>
+                <td class="amount">EGP 11,200</td>
+                <td><span class="status-badge status-delivered">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ANALYTICS TAB -->
+      <div class="tab-panel" id="analytics-tab">
+        <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-map-location-dot" style="color: var(--primary); margin-right: 8px;"></i> Sales by Region (Egypt)</h3>
+            </div>
+            <div class="dash-card-body">
+              <div class="status-list">
+                <div class="status-row">
+                  <div class="status-row-info">
+                    <h4>Cairo & Giza</h4>
+                    <div class="status-bar-track"><div class="status-bar-fill" style="width: 52%; background: var(--primary);"></div></div>
+                  </div>
+                  <span class="status-count">52%</span>
+                </div>
+                <div class="status-row">
+                  <div class="status-row-info">
+                    <h4>Alexandria</h4>
+                    <div class="status-bar-track"><div class="status-bar-fill" style="width: 24%; background: #3b82f6;"></div></div>
+                  </div>
+                  <span class="status-count">24%</span>
+                </div>
+                <div class="status-row">
+                  <div class="status-row-info">
+                    <h4>Sadat & Menoufia</h4>
+                    <div class="status-bar-track"><div class="status-bar-fill" style="width: 14%; background: #10b981;"></div></div>
+                  </div>
+                  <span class="status-count">14%</span>
+                </div>
+                <div class="status-row">
+                  <div class="status-row-info">
+                    <h4>Delta & Canal Cities</h4>
+                    <div class="status-bar-track"><div class="status-bar-fill" style="width: 10%; background: #8b5cf6;"></div></div>
+                  </div>
+                  <span class="status-count">10%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3><i class="fa-solid fa-mobile-screen-button" style="color: var(--secondary); margin-right: 8px;"></i> Traffic Device Breakdown</h3>
+            </div>
+            <div class="dash-card-body">
+              <div class="status-list">
+                <div class="status-row">
+                  <div class="status-row-info">
+                    <h4>Mobile Phones (iOS & Android)</h4>
+                    <div class="status-bar-track"><div class="status-bar-fill" style="width: 78%; background: var(--secondary);"></div></div>
+                  </div>
+                  <span class="status-count">78%</span>
+                </div>
+                <div class="status-row">
+                  <div class="status-row-info">
+                    <h4>Desktop Browsers</h4>
+                    <div class="status-bar-track"><div class="status-bar-fill" style="width: 18%; background: #3b82f6;"></div></div>
+                  </div>
+                  <span class="status-count">18%</span>
+                </div>
+                <div class="status-row">
+                  <div class="status-row-info">
+                    <h4>Tablets</h4>
+                    <div class="status-bar-track"><div class="status-bar-fill" style="width: 4%; background: #f59e0b;"></div></div>
+                  </div>
+                  <span class="status-count">4%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div class="tab-panel" id="settings-tab">
+        <div class="dash-card" style="max-width: 680px;">
+          <div class="dash-card-header">
+            <h3><i class="fa-solid fa-sliders" style="color: var(--primary); margin-right: 8px;"></i> Store Settings</h3>
+          </div>
+          <div class="dash-card-body">
+            <form onsubmit="event.preventDefault(); triggerToast('Store settings saved successfully!');">
+              <div style="margin-bottom: 20px;">
+                <label style="font-weight: 700; font-size: 14px; color: var(--dark); display: block; margin-bottom: 8px;">Store Name</label>
+                <input type="text" value="ShopEase in Orange Express" style="width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px;">
+              </div>
+
+              <div style="margin-bottom: 20px;">
+                <label style="font-weight: 700; font-size: 14px; color: var(--dark); display: block; margin-bottom: 8px;">Support Email</label>
+                <input type="email" value="sobhymoham333@gmail.com" style="width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px;">
+              </div>
+
+              <div style="margin-bottom: 20px;">
+                <label style="font-weight: 700; font-size: 14px; color: var(--dark); display: block; margin-bottom: 8px;">Support Phone</label>
+                <input type="text" value="01097707863" style="width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px;">
+              </div>
+
+              <div style="margin-bottom: 24px;">
+                <label style="font-weight: 700; font-size: 14px; color: var(--dark); display: block; margin-bottom: 8px;">Store Currency</label>
+                <select style="width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; background: white;">
+                  <option selected>Egyptian Pound (EGP)</option>
+                  <option>US Dollar (USD)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="topbar-btn topbar-btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i> Save Settings
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ADD PRODUCT MODAL -->
+  <div class="modal-overlay" id="addProductModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i> Add New Product</h3>
+        <button class="modal-close" onclick="closeAddProductModal()">&times;</button>
+      </div>
+      <form onsubmit="handleModalAddProduct(event)">
+        <div style="margin-bottom: 16px;">
+          <label style="font-weight: 700; font-size: 13px; color: var(--dark); display: block; margin-bottom: 6px;">Product Title</label>
+          <input type="text" placeholder="e.g. Ultra Smart Watch" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+          <div>
+            <label style="font-weight: 700; font-size: 13px; color: var(--dark); display: block; margin-bottom: 6px;">Category</label>
+            <select style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: white;">
+              <option>Electronics</option>
+              <option>Mobile</option>
+              <option>Audio</option>
+              <option>Wearables</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight: 700; font-size: 13px; color: var(--dark); display: block; margin-bottom: 6px;">Price (EGP)</label>
+            <input type="number" placeholder="4999" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);">
+          </div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <label style="font-weight: 700; font-size: 13px; color: var(--dark); display: block; margin-bottom: 6px;">Description</label>
+          <textarea rows="3" placeholder="Enter product specifications and details..." style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: inherit;"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+          <button type="button" class="topbar-btn topbar-btn-outline" onclick="closeAddProductModal()">Cancel</button>
+          <button type="submit" class="topbar-btn topbar-btn-primary"><i class="fa-solid fa-plus"></i> Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chart & Tab Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Bar Chart Initialization
+      const chartData = [
+        { label: 'Feb', revenue: 65, orders: 45 },
+        { label: 'Mar', revenue: 78, orders: 55 },
+        { label: 'Apr', revenue: 52, orders: 38 },
+        { label: 'May', revenue: 88, orders: 62 },
+        { label: 'Jun', revenue: 95, orders: 70 },
+        { label: 'Jul', revenue: 72, orders: 50 },
+        { label: 'Aug', revenue: 100, orders: 78 },
+      ];
+
+      const container = document.getElementById('revenueChart');
+      if (container) {
+        chartData.forEach((item, i) => {
+          const group = document.createElement('div');
+          group.className = 'chart-bar-group';
+
+          const wrapper = document.createElement('div');
+          wrapper.className = 'chart-bar-wrapper';
+
+          const revenueBar = document.createElement('div');
+          revenueBar.className = 'chart-bar revenue';
+          revenueBar.style.height = '0px';
+          revenueBar.title = `Revenue: ${item.revenue}K EGP`;
+
+          const ordersBar = document.createElement('div');
+          ordersBar.className = 'chart-bar orders';
+          ordersBar.style.height = '0px';
+          ordersBar.title = `Orders: ${item.orders}`;
+
+          wrapper.appendChild(revenueBar);
+          wrapper.appendChild(ordersBar);
+
+          const label = document.createElement('div');
+          label.className = 'chart-label';
+          label.textContent = item.label;
+
+          group.appendChild(wrapper);
+          group.appendChild(label);
+          container.appendChild(group);
+
+          setTimeout(() => {
+            revenueBar.style.height = `${(item.revenue / 100) * 200}px`;
+            ordersBar.style.height = `${(item.orders / 100) * 200}px`;
+          }, 100 + i * 100);
+        });
+      }
+
+      // Tab Switching logic
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const pageTitle = document.getElementById('pageTitle');
+      const pageSubtitle = document.getElementById('pageSubtitle');
+
+      const titles = {
+        overview: { title: 'Dashboard Overview', sub: "Welcome back, Mohamed! Here's your store performance summary." },
+        customers: { title: 'Customer Management', sub: 'View and manage all registered ShopEase customer accounts.' },
+        analytics: { title: 'Analytics & Insights', sub: 'Regional sales distribution and device traffic reports.' },
+        settings: { title: 'Store Settings', sub: 'Configure store details, currency, and support contact info.' }
+      };
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          if (!target) return;
+
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabPanels.forEach(p => p.classList.remove('active'));
+
+          btn.classList.add('active');
+          const activePanel = document.getElementById(`${target}-tab`);
+          if (activePanel) activePanel.classList.add('active');
+
+          if (titles[target]) {
+            pageTitle.textContent = titles[target].title;
+            pageSubtitle.textContent = titles[target].sub;
+          }
+        });
+      });
+
+      // Export button click
+      const exportBtn = document.getElementById('exportBtn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          triggerToast('Exporting dashboard data to CSV...');
+        });
+      }
+
+      // Modal triggers
+      const addProductModalBtn = document.getElementById('addProductModalBtn');
+      if (addProductModalBtn) {
+        addProductModalBtn.addEventListener('click', openAddProductModal);
+      }
+    });
+
+    function openAddProductModal() {
+      document.getElementById('addProductModal').classList.add('active');
+    }
+
+    function closeAddProductModal() {
+      document.getElementById('addProductModal').classList.remove('active');
+    }
+
+    function handleModalAddProduct(e) {
+      e.preventDefault();
+      closeAddProductModal();
+      triggerToast('New product added to catalog successfully!');
+    }
+  </script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

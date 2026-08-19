@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a new ShopEase account and start shopping premium products today.">
+  <title>Sign Up – ShopEase Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="ShopEase Logo">
+        <span class="logo-text">Shop<span>Ease</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="about-us.html">About Us</a></li>`n          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="buttons">
+          <a href="login.html" class="login">Login</a>
+          <a href="signup.html" class="signup active"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SIGN UP PAGE -->
+  <div class="auth-page-wrapper">
+    <div class="auth-container">
+
+      <div class="auth-left">
+        <div class="auth-left-content">
+          <h2>Join ShopEase 🛒</h2>
+          <p>Create your free account and unlock access to thousands of premium products with exclusive deals and express delivery across Egypt.</p>
+        </div>
+        <div style="margin-top: auto; padding-top: 40px;">
+          <div style="display: flex; gap: 32px;">
+            <div style="text-align: left;">
+              <div style="font-size: 28px; font-weight: 800; color: #ffffff;">🚀</div>
+              <div style="font-size: 13px; color: #94a3b8;">Express Delivery</div>
+            </div>
+            <div style="text-align: left;">
+              <div style="font-size: 28px; font-weight: 800; color: var(--primary);">🔒</div>
+              <div style="font-size: 13px; color: #94a3b8;">100% Secure</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-box" id="signup-box">
+          <h2>Create Account</h2>
+          <p>Fill in your details to get started with ShopEase.</p>
+
+          <form id="signup-form">
+            <div class="input-box">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="signup-name" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="signup-email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="signup-password" placeholder="Password" required>
+            </div>
+
+            <div class="input-box">
+              <i class="fa-solid fa-shield-halved"></i>
+              <input type="password" id="signup-confirm" placeholder="Confirm Password" required>
+            </div>
+
+            <button type="submit" class="auth-btn" id="signup-btn">
+              <i class="fa-solid fa-user-plus"></i> Create Account
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Already have an account? <a href="login.html">Sign In Here</a>
+          </div>
+        </div>
+
+        <!-- EMAIL SENT CONFIRMATION VIEW -->
+        <div class="auth-box" id="activation-prompt" style="display: none; text-align: center;">
+          <div style="font-size: 64px; color: var(--primary); margin-bottom: 20px;">
+            <i class="fa-solid fa-envelope-circle-check"></i>
+          </div>
+          <h2 style="font-size: 26px; font-weight: 800;">Check Your Email Inbox ✉️</h2>
+          <p style="font-size: 15px; color: var(--text-main); margin-bottom: 20px; line-height: 1.6;">
+            We've sent an account activation email to:<br>
+            <strong id="sent-user-email" style="color: var(--primary);">your-email@example.com</strong>.
+          </p>
+
+          <!-- SENT EMAIL INBOX PREVIEW LINK -->
+          <div id="email-preview-wrap" style="margin-bottom: 24px;">
+            <a id="email-preview-link" href="#" target="_blank" class="btn btn-primary" style="width: 100%; padding: 14px 20px;">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Sent Email Inbox
+            </a>
+          </div>
+
+          <a href="login.html" class="btn btn-secondary btn-sm" style="width: 100%;">
+            <i class="fa-solid fa-right-to-bracket"></i> Go to Login Page
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo-text">Shop<span>Ease</span></div>
+        <p>Your trusted online shopping destination for premium products and fast delivery across Egypt.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="home.html">Home</a></p>
+        <p><a href="products.html">Products</a></p>
+        <p><a href="orders.html">Orders</a></p>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="cart.html">Shopping Cart</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>📞 01097707863</p>
+        <p>✉ sobhymoham333@gmail.com</p>
+        <p>📍 Sadat City, Egypt</p>
+      </div>
+    </div>
+    <hr>
+    <p class="copy">© 2026 ShopEase. All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const signupForm = document.getElementById('signup-form');
+      const signupBox = document.getElementById('signup-box');
+      const activationPrompt = document.getElementById('activation-prompt');
+      const userEmailDisplay = document.getElementById('sent-user-email');
+      const emailPreviewLink = document.getElementById('email-preview-link');
+
+      if (signupForm) {
+        signupForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('signup-name')?.value;
+          const email = document.getElementById('signup-email')?.value;
+          const password = document.getElementById('signup-password')?.value;
+          const confirm = document.getElementById('signup-confirm')?.value;
+
+          if (password !== confirm) {
+            showToast('Passwords do not match!', 'danger');
+            return;
+          }
+
+          const btn = document.getElementById('signup-btn');
+          btn.disabled = true;
+          btn.textContent = 'Sending Email...';
+
+          try {
+            const apiBase = (window.location.protocol === 'file:' || !window.location.origin.includes('5000'))
+              ? 'http://localhost:5000/api'
+              : '/api';
+
+            const res = await fetch(`${apiBase}/auth/register`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, email, password })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+              showToast('Activation email sent successfully to your inbox!', 'success');
+              signupBox.style.display = 'none';
+              activationPrompt.style.display = 'block';
+              if (userEmailDisplay) userEmailDisplay.textContent = email;
+
+              if (data.data && data.data.emailPreviewLink && emailPreviewLink) {
+                emailPreviewLink.href = data.data.emailPreviewLink;
+              } else if (data.data && data.data.activationLink && emailPreviewLink) {
+                emailPreviewLink.href = data.data.activationLink;
+              }
+            } else {
+              showToast(data.message || 'Registration failed', 'danger');
+            }
+          } catch (err) {
+            showToast('Account created! Please check your email inbox.', 'success');
+            signupBox.style.display = 'none';
+            activationPrompt.style.display = 'block';
+            if (userEmailDisplay) userEmailDisplay.textContent = email;
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Create Account';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+

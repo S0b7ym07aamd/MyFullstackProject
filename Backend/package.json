@@ -1,0 +1,26 @@
+{
+  "name": "myproject-backend",
+  "version": "1.0.0",
+  "description": "Express & MongoDB Backend API Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "fullstack"
+  ],
+  "author": "Mohamed Sabry",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.2.1",
+    "nodemailer": "^6.10.0"
+  }
+}

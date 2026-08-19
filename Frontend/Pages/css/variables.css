@@ -1,0 +1,62 @@
+/* 
+   ==========================================================================
+   Design System & CSS Custom Properties
+   ========================================================================== 
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Color Palette */
+  --primary:           #f97316;
+  --primary-hover:     #ea580c;
+  --primary-light:     #fff7ed;
+  --primary-glow:      rgba(249, 115, 22, 0.22);
+  
+  --secondary:         #6366f1;
+  --secondary-hover:   #4f46e5;
+  --secondary-light:   #e0e7ff;
+  
+  --accent:            #06b6d4;
+  --accent-light:      #ecfeff;
+  
+  --success:           #10b981;
+  --success-light:     #d1fae5;
+  --warning:           #f59e0b;
+  --warning-light:     #fef3c7;
+  --danger:            #ef4444;
+  --danger-light:      #fee2e2;
+
+  /* Neutral Surface Tokens */
+  --dark:              #0f172a;
+  --dark-surface:      #1e293b;
+  --text-main:         #334155;
+  --text-muted:        #64748b;
+  --text-light:        #94a3b8;
+  
+  --bg-body:           #f8fafc;
+  --bg-card:           #ffffff;
+  --bg-glass:          rgba(255, 255, 255, 0.85);
+  
+  --border:            #e2e8f0;
+  --border-light:      rgba(226, 232, 240, 0.7);
+  --border-focus:      #f97316;
+
+  /* Shadows & Elevation */
+  --shadow-xs:         0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm:         0 4px 6px -1px rgba(15, 23, 42, 0.05);
+  --shadow-md:         0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  --shadow-lg:         0 20px 35px -10px rgba(249, 115, 22, 0.12);
+  --shadow-hover:      0 25px 45px -12px rgba(249, 115, 22, 0.20);
+  
+  /* Radii & Transitions */
+  --radius-xs:         6px;
+  --radius-sm:         10px;
+  --radius-md:         16px;
+  --radius-lg:         24px;
+  --radius-full:       9999px;
+  
+  --transition-fast:   all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:   all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}

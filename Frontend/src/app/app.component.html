@@ -1,0 +1,22 @@
+<header style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 16px 0;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 24px;">
+    <a routerLink="/" style="font-size: 24px; font-weight: 800; color: #0f172a; text-decoration: none;">
+      My<span style="color: #f97316;">Project</span> (Angular)
+    </a>
+    <nav>
+      <ul style="display: flex; gap: 24px; list-style: none; margin: 0; padding: 0;">
+        <li><a routerLink="/" style="font-weight: 700; color: #334155; text-decoration: none;">Home</a></li>
+        <li><a routerLink="/products" style="font-weight: 700; color: #334155; text-decoration: none;">Products</a></li>
+        <li><a routerLink="/admin" style="font-weight: 700; color: #f97316; text-decoration: none;">Admin</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer style="text-align: center; padding: 32px 0; color: #94a3b8; border-top: 1px solid #e2e8f0; margin-top: 64px;">
+  © 2026 MyProject Angular Edition. All rights reserved.
+</footer>

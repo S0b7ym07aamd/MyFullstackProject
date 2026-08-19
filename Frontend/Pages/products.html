@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse all products on ShopEase. Electronics, mobile phones, audio, wearables and more.">
+  <title>Products Catalog – ShopEase Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER & NAVIGATION -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="ShopEase Logo">
+        <span class="logo-text">Shop<span>Ease</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html" class="active">Products</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="about-us.html">About Us</a></li>`n          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+
+        <div class="buttons">
+          <a href="cart.html" class="cart-icon" aria-label="Shopping Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge">3</span>
+          </a>
+          <a href="login.html" class="login">Login</a>
+          <a href="signup.html" class="signup"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PRODUCTS PAGE CATALOG -->
+  <section class="products-page">
+    <h1>Explore All Products</h1>
+    <p class="subtitle">Discover our wide selection of original electronics and tech gadgets with fast express delivery.</p>
+
+    <!-- Interactive Search Bar -->
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search by product title, brand or category...">
+      <button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+
+    <!-- Category Filter Tags -->
+    <div class="filter-tags">
+      <span class="tag active" data-category="all">All Items</span>
+      <span class="tag" data-category="electronics">Electronics</span>
+      <span class="tag" data-category="mobile">Mobiles</span>
+      <span class="tag" data-category="audio">Audio</span>
+      <span class="tag" data-category="wearables">Wearables</span>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="cards">
+
+      <!-- Product 1 -->
+      <div class="card product-card">
+        <img src="laptop.jpg" alt="Pro Laptop X15">
+        <div class="card-body">
+          <span class="category product-category">Electronics</span>
+          <h3 class="product-title">Pro Laptop X15</h3>
+          <p><i class="fa-solid fa-microchip"></i> Intel Core i7 13th Gen, 16GB RAM, 512GB NVMe SSD</p>
+          <div class="card-footer">
+            <span class="price product-price">EGP 24,999</span>
+            <span class="rating"><i class="fa-solid fa-star"></i> 4.8</span>
+          </div>
+          <div class="quantity-box qty-control">
+            <button class="minus qty-minus">−</button>
+            <input type="number" class="qty" value="1" min="1" readonly>
+            <button class="plus qty-plus">+</button>
+            <button class="buy-btn" style="flex: 1;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+          </div>
+          <div class="info">
+            <span><i class="fa-solid fa-warehouse"></i> In Stock</span>
+            <span><i class="fa-solid fa-truck-fast"></i> Express Shipping</span>
+          </div>
+          <div class="view-more">
+            <a href="product-details.html" class="btn btn-secondary view-btn">View Full Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="card product-card">
+        <img src="phone.jpg" alt="SmartPhone Ultra">
+        <div class="card-body">
+          <span class="category product-category">Mobile</span>
+          <h3 class="product-title">SmartPhone Ultra</h3>
+          <p><i class="fa-solid fa-camera"></i> 200MP Triple Camera, AMOLED 120Hz, 5000mAh</p>
+          <div class="card-footer">
+            <span class="price product-price">EGP 12,500</span>
+            <span class="rating"><i class="fa-solid fa-star"></i> 4.9</span>
+          </div>
+          <div class="quantity-box qty-control">
+            <button class="minus qty-minus">−</button>
+            <input type="number" class="qty" value="1" min="1" readonly>
+            <button class="plus qty-plus">+</button>
+            <button class="buy-btn" style="flex: 1;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+          </div>
+          <div class="info">
+            <span><i class="fa-solid fa-warehouse"></i> In Stock</span>
+            <span><i class="fa-solid fa-truck-fast"></i> Express Shipping</span>
+          </div>
+          <div class="view-more">
+            <a href="product-details.html" class="btn btn-secondary view-btn">View Full Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="card product-card">
+        <img src="headphones.jpg" alt="ProSound Headphones">
+        <div class="card-body">
+          <span class="category product-category">Audio</span>
+          <h3 class="product-title">ProSound Headphones</h3>
+          <p><i class="fa-solid fa-volume-high"></i> Active Noise Cancelling, Bluetooth 5.3, 40h Battery</p>
+          <div class="card-footer">
+            <span class="price product-price">EGP 3,200</span>
+            <span class="rating"><i class="fa-solid fa-star"></i> 4.7</span>
+          </div>
+          <div class="quantity-box qty-control">
+            <button class="minus qty-minus">−</button>
+            <input type="number" class="qty" value="1" min="1" readonly>
+            <button class="plus qty-plus">+</button>
+            <button class="buy-btn" style="flex: 1;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+          </div>
+          <div class="info">
+            <span><i class="fa-solid fa-warehouse"></i> In Stock</span>
+            <span><i class="fa-solid fa-truck-fast"></i> Express Shipping</span>
+          </div>
+          <div class="view-more">
+            <a href="product-details.html" class="btn btn-secondary view-btn">View Full Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="card product-card">
+        <img src="watch.jpg" alt="FitWatch Pro">
+        <div class="card-body">
+          <span class="category product-category">Wearables</span>
+          <h3 class="product-title">FitWatch Pro</h3>
+          <p><i class="fa-solid fa-heart-pulse"></i> SpO2 & Heart Rate Monitor, GPS Tracker, AMOLED</p>
+          <div class="card-footer">
+            <span class="price product-price">EGP 4,800</span>
+            <span class="rating"><i class="fa-solid fa-star"></i> 4.6</span>
+          </div>
+          <div class="quantity-box qty-control">
+            <button class="minus qty-minus">−</button>
+            <input type="number" class="qty" value="1" min="1" readonly>
+            <button class="plus qty-plus">+</button>
+            <button class="buy-btn" style="flex: 1;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+          </div>
+          <div class="info">
+            <span><i class="fa-solid fa-warehouse"></i> In Stock</span>
+            <span><i class="fa-solid fa-truck-fast"></i> Express Shipping</span>
+          </div>
+          <div class="view-more">
+            <a href="product-details.html" class="btn btn-secondary view-btn">View Full Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="card product-card">
+        <img src="laptop.jpg" alt="ProTab X12 Tablet">
+        <div class="card-body">
+          <span class="category product-category">Electronics</span>
+          <h3 class="product-title">ProTab X12 Tablet</h3>
+          <p><i class="fa-solid fa-tablet-screen-button"></i> 12.4" 2K OLED Display, Stylus Included</p>
+          <div class="card-footer">
+            <span class="price product-price">EGP 9,750</span>
+            <span class="rating"><i class="fa-solid fa-star"></i> 4.5</span>
+          </div>
+          <div class="quantity-box qty-control">
+            <button class="minus qty-minus">−</button>
+            <input type="number" class="qty" value="1" min="1" readonly>
+            <button class="plus qty-plus">+</button>
+            <button class="buy-btn" style="flex: 1;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+          </div>
+          <div class="info">
+            <span><i class="fa-solid fa-warehouse"></i> Limited Stock</span>
+            <span><i class="fa-solid fa-truck-fast"></i> Express Shipping</span>
+          </div>
+          <div class="view-more">
+            <a href="product-details.html" class="btn btn-secondary view-btn">View Full Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="card product-card">
+        <img src="headphones.jpg" alt="TurboAir Buds">
+        <div class="card-body">
+          <span class="category product-category">Audio</span>
+          <h3 class="product-title">TurboAir Buds</h3>
+          <p><i class="fa-solid fa-ear-listen"></i> True Wireless Earbuds, Fast Charging Case</p>
+          <div class="card-footer">
+            <span class="price product-price">EGP 1,900</span>
+            <span class="rating"><i class="fa-solid fa-star"></i> 4.4</span>
+          </div>
+          <div class="quantity-box qty-control">
+            <button class="minus qty-minus">−</button>
+            <input type="number" class="qty" value="1" min="1" readonly>
+            <button class="plus qty-plus">+</button>
+            <button class="buy-btn" style="flex: 1;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+          </div>
+          <div class="info">
+            <span><i class="fa-solid fa-warehouse"></i> In Stock</span>
+            <span><i class="fa-solid fa-truck-fast"></i> Express Shipping</span>
+          </div>
+          <div class="view-more">
+            <a href="product-details.html" class="btn btn-secondary view-btn">View Full Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo-text">Shop<span>Ease</span></div>
+        <p>Your trusted online shopping destination for premium products and fast delivery across Egypt.</p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="home.html">Home</a></p>
+        <p><a href="products.html">Products Catalog</a></p>
+        <p><a href="orders.html">My Orders</a></p>
+      </div>
+
+      <div>
+        <h3>Support</h3>
+        <p><a href="orders.html">Track Order</a></p>
+        <p><a href="cart.html">View Cart</a></p>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <p>📞 01097707863</p>
+        <p>✉ sobhymoham333@gmail.com</p>
+        <p>📍 Sadat City, Egypt</p>
+      </div>
+    </div>
+
+    <hr>
+    <p class="copy">© 2026 ShopEase. All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

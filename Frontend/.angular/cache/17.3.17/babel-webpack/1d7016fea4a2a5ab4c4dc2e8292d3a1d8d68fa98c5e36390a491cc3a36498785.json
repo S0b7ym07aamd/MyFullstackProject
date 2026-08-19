@@ -1,0 +1,1 @@
+{"ast":null,"code":"import { ProductsComponent } from '../components/products/products.component';\nexport const ADMIN_ROUTES = [{\n  path: '',\n  children: [{\n    path: '',\n    redirectTo: 'products',\n    pathMatch: 'full'\n  }, {\n    path: 'products',\n    component: ProductsComponent\n  }]\n}];","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

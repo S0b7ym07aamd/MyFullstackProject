@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review your shopping cart items and proceed to secure checkout on ShopEase.">
+  <title>Shopping Cart – ShopEase</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER & NAVIGATION -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="ShopEase Logo">
+        <span class="logo-text">Shop<span>Ease</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="about-us.html">About Us</a></li>`n          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+
+        <div class="buttons">
+          <a href="cart.html" class="cart-icon" aria-label="Shopping Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge">3</span>
+          </a>
+          <a href="login.html" class="login">Login</a>
+          <a href="signup.html" class="signup"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CART CONTAINER PAGE -->
+  <div class="cart-page">
+    <h1><i class="fa-solid fa-cart-shopping"></i> Shopping Cart</h1>
+
+    <div class="cart-layout">
+      <!-- Cart Items Rendered Dynamically by js/main.js -->
+      <div class="cart-items">
+        <!-- Dynamic Fallback Items -->
+        <div class="cart-row">
+          <img src="laptop.jpg" alt="Pro Laptop X15">
+          <div class="cart-item-info">
+            <h3>Pro Laptop X15</h3>
+            <span class="cat">Electronics</span>
+            <div class="item-unit-price">EGP 24,999 each</div>
+          </div>
+          <div class="cart-qty">
+            <button class="cart-qty-btn minus">−</button>
+            <span>1</span>
+            <button class="cart-qty-btn plus">+</button>
+          </div>
+          <div class="cart-item-price">EGP 24,999</div>
+          <button class="remove-btn" title="Remove item"><i class="fa-solid fa-trash"></i></button>
+        </div>
+
+        <div class="cart-row">
+          <img src="headphones.jpg" alt="ProSound Headphones">
+          <div class="cart-item-info">
+            <h3>ProSound Headphones</h3>
+            <span class="cat">Audio</span>
+            <div class="item-unit-price">EGP 3,200 each</div>
+          </div>
+          <div class="cart-qty">
+            <button class="cart-qty-btn minus">−</button>
+            <span>2</span>
+            <button class="cart-qty-btn plus">+</button>
+          </div>
+          <div class="cart-item-price">EGP 6,400</div>
+          <button class="remove-btn" title="Remove item"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>
+
+      <!-- Order Summary Card -->
+      <div class="cart-summary">
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>EGP 31,399</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Express Delivery</span>
+          <span style="color: var(--success); font-weight: 800;">FREE</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Tax (14% VAT)</span>
+          <span>EGP 4,395</span>
+        </div>
+
+        <div class="summary-row total">
+          <span>Total Payable</span>
+          <span>EGP 35,794</span>
+        </div>
+
+        <a href="orders.html" style="text-decoration: none;">
+          <button class="checkout-btn">
+            <i class="fa-solid fa-lock"></i> Checkout Securely
+          </button>
+        </a>
+
+        <div style="margin-top: 20px; text-align: center;">
+          <a href="products.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo-text">Shop<span>Ease</span></div>
+        <p>Your trusted online shopping destination for premium products and fast delivery across Egypt.</p>
+      </div>
+
+      <div>
+        <h3>Quick Navigation</h3>
+        <a href="home.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="orders.html">My Orders</a>
+        <a href="about-us.html">About Us</a>
+      </div>
+
+      <div>
+        <h3>Customer Support</h3>
+        <a href="#">Track Order</a>
+        <a href="#">Returns Policy</a>
+      </div>
+
+      <div>
+        <h3>Contact Us</h3>
+        <p>📞 01097707863</p>
+        <p>✉ sobhymoham333@gmail.com</p>
+        <p>📍 Sadat City, Egypt</p>
+      </div>
+    </div>
+
+    <hr>
+    <p class="copy">© 2026 ShopEase. All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

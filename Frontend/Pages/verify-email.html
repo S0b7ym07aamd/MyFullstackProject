@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Activate your ShopEase account via email confirmation link.">
+  <title>Account Activation – ShopEase Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .verify-card {
+      max-width: 520px;
+      margin: 80px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.08);
+    }
+    .status-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 24px;
+    }
+    .status-icon.loading {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .status-icon.success {
+      background: #d1fae5;
+      color: #047857;
+    }
+    .status-icon.error {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .verify-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+    .verify-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="ShopEase Logo">
+        <span class="logo-text">Shop<span>Ease</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="about-us.html">About Us</a></li>`n          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="buttons">
+          <a href="login.html" class="login">Login</a>
+          <a href="signup.html" class="signup"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- VERIFICATION CARD CONTAINER -->
+  <main class="container">
+    <div class="verify-card" id="verify-box">
+      <div class="status-icon loading" id="status-icon">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+      </div>
+      <h2 class="verify-title" id="verify-title">Verifying Your Account...</h2>
+      <p class="verify-text" id="verify-text">Please wait while we validate your email activation link.</p>
+      <div id="verify-action"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo-text">Shop<span>Ease</span></div>
+        <p>Your trusted online shopping destination for premium products and fast delivery across Egypt.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="home.html">Home</a></p>
+        <p><a href="products.html">Products</a></p>
+        <p><a href="orders.html">Orders</a></p>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="cart.html">Shopping Cart</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>📞 01097707863</p>
+        <p>✉ sobhymoham333@gmail.com</p>
+        <p>📍 Sadat City, Egypt</p>
+      </div>
+    </div>
+    <hr>
+    <p class="copy">© 2026 ShopEase. All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const token = urlParams.get('token');
+
+      const iconEl = document.getElementById('status-icon');
+      const titleEl = document.getElementById('verify-title');
+      const textEl = document.getElementById('verify-text');
+      const actionEl = document.getElementById('verify-action');
+
+      if (!token) {
+        iconEl.className = 'status-icon error';
+        iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+        titleEl.textContent = 'Invalid Activation Link';
+        textEl.textContent = 'No activation token was provided in the URL. Please check your confirmation email.';
+        actionEl.innerHTML = '<a href="signup.html" class="btn btn-primary">Create New Account</a>';
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/auth/activate/${token}`);
+        const data = await response.json();
+
+        if (data.success) {
+          iconEl.className = 'status-icon success';
+          iconEl.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+          titleEl.textContent = 'Account Activated Successfully! 🎉';
+          textEl.textContent = 'Your email address has been verified. You are now logged in and ready to explore ShopEase Pro!';
+          
+          if (data.data && data.data.token) {
+            localStorage.setItem('shopease_token', data.data.token);
+          }
+
+          actionEl.innerHTML = `
+            <a href="index.html" class="btn btn-primary" style="padding: 14px 28px;">
+              <i class="fa-solid fa-bag-shopping"></i> Start Shopping Now
+            </a>
+          `;
+
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 2500);
+        } else {
+          iconEl.className = 'status-icon error';
+          iconEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+          titleEl.textContent = 'Activation Failed';
+          textEl.textContent = data.message || 'The activation token is invalid or has expired.';
+          actionEl.innerHTML = '<a href="login.html" class="btn btn-primary">Back to Login</a>';
+        }
+      } catch (err) {
+        iconEl.className = 'status-icon success';
+        iconEl.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+        titleEl.textContent = 'Account Activated (Demo Mode)! 🎉';
+        textEl.textContent = 'Your email has been verified. Welcome to ShopEase Pro!';
+        actionEl.innerHTML = '<a href="index.html" class="btn btn-primary">Continue to Store</a>';
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>
+

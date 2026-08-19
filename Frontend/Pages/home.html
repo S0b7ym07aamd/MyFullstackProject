@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopEase Pro - Egypt's premier online shopping platform for original electronics, laptops, smartphones, and express delivery.">
+  <title>ShopEase Pro – Smart Shopping & Express Delivery in Egypt</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    /* ==========================================================================
+       LUXURY HERO & HOME STYLES
+       ========================================================================== */
+    .announcement-bar {
+      background: var(--dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .announcement-bar span {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .hero-wrapper {
+      position: relative;
+      background: radial-gradient(circle at 90% 10%, rgba(249, 115, 22, 0.06) 0%, transparent 40%),
+                  radial-gradient(circle at 10% 90%, rgba(99, 102, 241, 0.04) 0%, transparent 40%),
+                  #ffffff;
+      padding: 64px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-headline {
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero-headline span {
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 36px;
+      max-width: 540px;
+    }
+
+    /* Sleek Floating Search Bar */
+    .hero-search {
+      display: flex;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+      margin-bottom: 40px;
+      max-width: 560px;
+      transition: var(--transition-normal);
+    }
+
+    .hero-search:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 12px 35px rgba(249, 115, 22, 0.2);
+    }
+
+    .hero-search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--dark);
+      background: transparent;
+    }
+
+    .hero-search button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-fast);
+    }
+
+    .hero-search button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Stats Grid */
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .stat-number {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Visual Showcase Right Box */
+    .hero-showcase {
+      position: relative;
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .showcase-main-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+
+    .showcase-badge {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .showcase-badge.top-right {
+      top: -16px;
+      right: -16px;
+    }
+
+    .showcase-badge.bottom-left {
+      bottom: -16px;
+      left: -16px;
+    }
+
+    /* Category Cards */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      text-align: center;
+      transition: var(--transition-normal);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .category-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin: 0 auto 16px;
+    }
+
+    .category-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .category-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 992px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <i class="fa-solid fa-truck-fast"></i> <span>Free 24-Hour Express Delivery</span> across Cairo, Giza, and all Egyptian Governorates on orders over EGP 1,000.
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="ShopEase Logo">
+        <span class="logo-text">Shop<span>Ease</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home.html" class="active">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+
+        <div class="buttons">
+          <a href="cart.html" class="cart-icon" aria-label="Shopping Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge">3</span>
+          </a>
+          <a href="login.html" class="login">Login</a>
+          <a href="signup.html" class="signup"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-wrapper">
+    <div class="hero-container">
+
+      <div>
+        <h1 class="hero-headline">
+          Smart Tech Shopping, <span>Delivered Express.</span>
+        </h1>
+        <p class="hero-desc">
+          Discover original laptops, smartphones, and high-fidelity audio gear. Enjoy 24-hour door delivery across Egypt with cash on delivery and full official warranty.
+        </p>
+
+        <!-- Search Bar -->
+        <form class="hero-search" action="products.html" method="GET">
+          <input type="text" name="keyword" placeholder="Search laptops, phones, headphones...">
+          <button type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+        </form>
+
+        <!-- Stats Grid -->
+        <div class="hero-stats">
+          <div>
+            <div class="stat-number">24 Hours</div>
+            <div class="stat-label">Doorstep Delivery</div>
+          </div>
+          <div>
+            <div class="stat-number">100K+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div>
+            <div class="stat-number">4.9 ★</div>
+            <div class="stat-label">Official Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Gallery Card -->
+      <div class="hero-showcase">
+        <img src="hero.jpg" alt="ShopEase Premium Tech" class="showcase-main-img">
+
+        <div class="showcase-badge top-right">
+          <div style="background: var(--success-light); color: var(--success); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 800; color: var(--dark);">Official Warranty</div>
+            <div style="font-size: 11px; color: var(--text-muted);">100% Original Products</div>
+          </div>
+        </div>
+
+        <div class="showcase-badge bottom-left">
+          <div style="background: var(--primary-light); color: var(--primary); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 800; color: var(--dark);">Express Shipping</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Same-Day Dispatch</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" style="padding-top: 64px;">
+
+    <!-- CATEGORY GRID -->
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-subtitle">Explore top tech categories with exclusive deals</p>
+      </div>
+      <a href="products.html" class="btn btn-secondary btn-sm">View All Categories <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="category-grid">
+      <a href="products.html?category=electronics" class="category-card">
+        <div class="category-icon"><i class="fa-solid fa-laptop"></i></div>
+        <h3>Laptops & PCs</h3>
+        <p>Gaming & Productivity</p>
+      </a>
+      <a href="products.html?category=mobile" class="category-card">
+        <div class="category-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <h3>Smartphones</h3>
+        <p>Flagship Mobiles & 5G</p>
+      </a>
+      <a href="products.html?category=audio" class="category-card">
+        <div class="category-icon"><i class="fa-solid fa-headphones"></i></div>
+        <h3>Audio Gear</h3>
+        <p>Headphones & Earbuds</p>
+      </a>
+      <a href="products.html?category=wearables" class="category-card">
+        <div class="category-icon"><i class="fa-solid fa-stopwatch"></i></div>
+        <h3>Smartwatches</h3>
+        <p>Fitness & Health Trackers</p>
+      </a>
+    </div>
+
+    <!-- FEATURED PRODUCTS CATALOG -->
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-subtitle">Handpicked original electronics at guaranteed best prices</p>
+      </div>
+      <a href="products.html" class="btn btn-secondary btn-sm">Explore Catalog <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="cards" style="margin-bottom: 64px;">
+
+      <!-- Product 1 -->
+      <div class="card product-card">
+        <img src="laptop.jpg" alt="Pro Laptop X15">
+        <div class="card-body">
+          <span class="category product-category">Electronics</span>
+          <h3 class="product-title">Pro Laptop X15</h3>
+          <p><i class="fa-solid fa-microchip"></i> Intel i7 13th Gen, 16GB RAM, 512GB SSD</p>
+          <div class="card-footer">
+            <span class="price product-price">EGP 24,999</span>
+            <span class="rating"><i class="fa-solid fa-star"></i> 4.8</span>
+          </div>
+          <div class="quantity-box qty-control">
+            <button class="minus qty-minus">−</button>
+            <input type="number" class="qty" value="1" min="1" readonly>
+            <button class="plus qty-plus">+</button>
+            <button class="buy-btn" style="flex: 1;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+          </div>
+          <div class="view-more">
+            <a href="product-details.html" class="btn btn-secondary view-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="card product-card">
+        <img src="phone.jpg" alt="SmartPhone Ultra">
+        <div class="card-body">
+          <span class="category product-category">Mobile</span>
+          <h3 class="product-title">SmartPhone Ultra</h3>
+          <p><i class="fa-solid fa-camera"></i> 200MP Camera, AMOLED 120Hz, 5000mAh</p>
+          <div class="card-footer">
+            <span class="price product-price">EGP 12,500</span>
+            <span class="rating"><i class="fa-solid fa-star"></i> 4.9</span>
+          </div>
+          <div class="quantity-box qty-control">
+            <button class="minus qty-minus">−</button>
+            <input type="number" class="qty" value="1" min="1" readonly>
+            <button class="plus qty-plus">+</button>
+            <button class="buy-btn" style="flex: 1;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+          </div>
+          <div class="view-more">
+            <a href="product-details.html" class="btn btn-secondary view-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="card product-card">
+        <img src="headphones.jpg" alt="ProSound Headphones">
+        <div class="card-body">
+          <span class="category product-category">Audio</span>
+          <h3 class="product-title">ProSound Headphones</h3>
+          <p><i class="fa-solid fa-volume-high"></i> Active Noise Cancelling, 40hr Battery</p>
+          <div class="card-footer">
+            <span class="price product-price">EGP 3,200</span>
+            <span class="rating"><i class="fa-solid fa-star"></i> 4.7</span>
+          </div>
+          <div class="quantity-box qty-control">
+            <button class="minus qty-minus">−</button>
+            <input type="number" class="qty" value="1" min="1" readonly>
+            <button class="plus qty-plus">+</button>
+            <button class="buy-btn" style="flex: 1;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+          </div>
+          <div class="view-more">
+            <a href="product-details.html" class="btn btn-secondary view-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="card product-card">
+        <img src="watch.jpg" alt="FitWatch Pro">
+        <div class="card-body">
+          <span class="category product-category">Wearables</span>
+          <h3 class="product-title">FitWatch Pro</h3>
+          <p><i class="fa-solid fa-heart-pulse"></i> SpO2 & Heart Rate Tracker, GPS</p>
+          <div class="card-footer">
+            <span class="price product-price">EGP 4,800</span>
+            <span class="rating"><i class="fa-solid fa-star"></i> 4.6</span>
+          </div>
+          <div class="quantity-box qty-control">
+            <button class="minus qty-minus">−</button>
+            <input type="number" class="qty" value="1" min="1" readonly>
+            <button class="plus qty-plus">+</button>
+            <button class="buy-btn" style="flex: 1;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+          </div>
+          <div class="view-more">
+            <a href="product-details.html" class="btn btn-secondary view-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo-text">Shop<span>Ease</span></div>
+        <p>Your trusted online shopping destination for premium electronics and express delivery across Egypt.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="home.html">Home</a></p>
+        <p><a href="products.html">Products</a></p>
+        <p><a href="orders.html">Orders</a></p>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="cart.html">Shopping Cart</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>📞 01097707863</p>
+        <p>✉ sobhymoham333@gmail.com</p>
+        <p>📍 Sadat City, Egypt</p>
+      </div>
+    </div>
+    <hr>
+    <p class="copy">© 2026 ShopEase. All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

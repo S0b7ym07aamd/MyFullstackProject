@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopEase Admin Control Portal - Manage store products, orders, inventory, and users.">
+  <title>Admin Portal – ShopEase Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .admin-hero {
+      background: var(--dark);
+      color: white;
+      padding: 48px 0;
+      border-bottom: 1px solid var(--dark-surface);
+    }
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(249, 115, 22, 0.2);
+      color: var(--primary);
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .admin-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 40px 0;
+    }
+    .admin-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      text-align: center;
+      transition: var(--transition-normal);
+      text-decoration: none;
+    }
+    .admin-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    .admin-card-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="ShopEase Logo">
+        <span class="logo-text">Shop<span>Ease</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="admin.html" class="active">Admin Portal</a></li>
+        </ul>
+        <div class="buttons">
+          <a href="dashboard.html" class="btn btn-primary"><i class="fa-solid fa-gauge-high"></i> Admin Dashboard</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ADMIN HERO -->
+  <section class="admin-hero">
+    <div class="container">
+      <span class="admin-badge"><i class="fa-solid fa-user-shield"></i> Store Management Center</span>
+      <h1 style="font-size: 38px; font-weight: 800; margin-bottom: 8px;">ShopEase Admin Portal</h1>
+      <p style="color: #94a3b8; font-size: 16px;">Control products, manage orders, view revenue analytics, and system settings.</p>
+    </div>
+  </section>
+
+  <!-- MAIN ADMIN ACTIONS -->
+  <main class="container">
+
+    <div class="admin-card-grid">
+
+      <!-- Card 1: Dashboard Analytics -->
+      <a href="dashboard.html" class="admin-card">
+        <div class="admin-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3 style="font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 8px;">Admin Dashboard</h3>
+        <p style="color: var(--text-muted); font-size: 14px;">View live revenue charts, total sales, order statistics, and status breakdown.</p>
+        <div style="margin-top: 20px; font-weight: 700; color: var(--primary);">Open Dashboard →</div>
+      </a>
+
+      <!-- Card 2: Product Management -->
+      <a href="dashboard.html?tab=products" class="admin-card">
+        <div class="admin-card-icon" style="background: #dbeafe; color: #3b82f6;"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <h3 style="font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 8px;">Manage Products</h3>
+        <p style="color: var(--text-muted); font-size: 14px;">Add new items to catalog, update stock prices, or edit product descriptions.</p>
+        <div style="margin-top: 20px; font-weight: 700; color: #3b82f6;">Manage Inventory →</div>
+      </a>
+
+      <!-- Card 3: Orders Management -->
+      <a href="orders.html" class="admin-card">
+        <div class="admin-card-icon" style="background: #d1fae5; color: #10b981;"><i class="fa-solid fa-truck-ramp-box"></i></div>
+        <h3 style="font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 8px;">Order Fulfillment</h3>
+        <p style="color: var(--text-muted); font-size: 14px;">Update order status (Processing, Shipped, Delivered) and view customer details.</p>
+        <div style="margin-top: 20px; font-weight: 700; color: #10b981;">Process Orders →</div>
+      </a>
+
+    </div>
+
+    <!-- QUICK STATUS & HEALTH -->
+    <div style="background: white; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 32px; margin-bottom: 64px;">
+      <h3 style="font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 16px;">
+        <i class="fa-solid fa-server" style="color: var(--primary); margin-right: 8px;"></i> Backend System Status
+      </h3>
+      <div style="display: flex; gap: 32px;">
+        <div>
+          <div style="font-size: 13px; color: var(--text-muted);">API Server</div>
+          <div style="font-weight: 800; color: var(--success); margin-top: 4px;">● Connected (Port 5000)</div>
+        </div>
+        <div>
+          <div style="font-size: 13px; color: var(--text-muted);">Database</div>
+          <div style="font-weight: 800; color: var(--success); margin-top: 4px;">● MongoDB Active</div>
+        </div>
+        <div>
+          <div style="font-size: 13px; color: var(--text-muted);">Email Service</div>
+          <div style="font-weight: 800; color: var(--success); margin-top: 4px;">● Nodemailer Active</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo-text">Shop<span>Ease</span></div>
+        <p>Your trusted online shopping destination for premium electronics and express delivery across Egypt.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="home.html">Home</a></p>
+        <p><a href="products.html">Products</a></p>
+        <p><a href="orders.html">Orders</a></p>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="cart.html">Shopping Cart</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>📞 01097707863</p>
+        <p>✉ sobhymoham333@gmail.com</p>
+        <p>📍 Sadat City, Egypt</p>
+      </div>
+    </div>
+    <hr>
+    <p class="copy">© 2026 ShopEase Admin Portal. All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
